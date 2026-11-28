@@ -1,4 +1,4 @@
-//Imports: express, cors and mongodb
+//Imports: express, cors, dotenv and mongodb
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -40,6 +40,31 @@ app.use('/images', express.static(path.join(__dirname, '/Images')))
 
 //mongodb server connection string
 const client = new MongoClient (process.env.MONGODB_URI);
+
+//function for database connection 
+async function startServer() {
+
+    try {
+        //waits for the database client to connect and shows message in console
+        await client.connect();
+        console.log('Connected to Database');
+
+        //the port that the server is running on
+        const PORT = process.env.PORT || 3000;
+
+        //Server listening on port 3000
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+
+        //Error Message
+    } catch (error) {
+        console.error(error)
+    }
+}
+
+//Starts Server
+startServer();
 
 //GET: returning Enrolment Number
 app.get('/enrolment/M01023728/:lessonid', async (req, res) => {
@@ -211,8 +236,3 @@ app.put('/lessons/M01023728/:id', async (req, res) => {
         });
     }
 });
-
-//Server
-app.listen(3000, () => {
-    console.log('Server running on port 3000');
-})
