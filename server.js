@@ -27,9 +27,7 @@ app.use(express.json());
 //and requests
 app.use((req, res, next) => {
     console.log(
-        `[${new Date().toISOString()}]   
-        [${req.method}]
-        [${req.url}]`);
+        `[${new Date().toISOString()}] [${req.method}] [${req.url}]`);
 
         //Passes control to the next handler or middleware
         next();
