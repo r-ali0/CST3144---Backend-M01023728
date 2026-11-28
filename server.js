@@ -49,10 +49,10 @@ async function startServer() {
         await client.connect();
         console.log('Connected to Database');
 
-        //the port that the server is running on
+        //the port that the server is running on either render's port or 3000
         const PORT = process.env.PORT || 3000;
 
-        //Server listening on port 3000
+        //Server listening on port render's updated port or 3000
         app.listen(PORT, () => {
             console.log(`Server running on port ${PORT}`);
         });
