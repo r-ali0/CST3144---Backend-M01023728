@@ -24,11 +24,11 @@ app.use(cors());
 app.use(express.json());
 
 //Middleware Logger = records time, route method and its url
-//and responses/requests
+//and requests
 app.use((req, res, next) => {
     console.log(
-        `${new Date().toISOString()}  
-        ${req.method} 
+        `[${new Date().toISOString()}]   
+        ${req.method}  
         ${req.url}`);
 
         //Passes control to the next handler or middleware
