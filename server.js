@@ -64,55 +64,6 @@ async function startServer() {
 //Starts Server
 startServer();
 
-const lessons = [{
-        
-    //Music
-        id: 11,
-        image: "Images/StudentImage-Musi.jpg", 
-        subject: "Music",
-        location: "Golders Green, Building G, Room G132",
-        price: 20,
-        spaces: 5,
-        description: "Music classes are designed to allow students' to express themselves through music through various instruments and improve on techniques."
-    },
-
-    {
-        //Graphic Design
-        id: 12,
-        image: "Images/StudentImage-Graph.jpg", 
-        subject: "Graphic Design",
-        location: "Golders Green, Building G, Room G112",
-        price: 15,
-        spaces: 5,
-        description: "Graphic classes are designed to allow students' to express themselves creatively, improve design skills using software and eye capturing techniques."
-    }
-];
-
-//GET: Adding Lesson root and their information inside the database
-app.get('/rootLessons', async (req, res) => {
-
-    try {
-        //Inserting hardcoded lesson info from frontend
-        const db = client.db('lessonsDB');
-        const result = await db.collection('lessons')
-              .insertMany(lessons);
-
-              //if successful gives me the 
-              //amount of lessons and shows it insdie the database
-              res.json({
-                success: true,
-                inserted: result.insertedCount
-              });
-    //Error
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({
-            success: false,
-            error: error.message
-        });
-    }
-});
-
 //GET: returning Enrolment Number
 app.get('/enrolment/M01023728/:lessonid', async (req, res) => {
 
