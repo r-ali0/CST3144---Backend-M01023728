@@ -186,7 +186,10 @@ app.get('/lessons/M01023728', async (req, res) => {
 app.get('/orders/M01023728', async (req, res) => {
 
     //Looks through database orders collection
+    //define database and its collection
     try {
+
+        const db = client.db('lessonsDB');
         const orders = await db.collection('orders').find({})
                        .toArray();
 
@@ -195,9 +198,6 @@ app.get('/orders/M01023728', async (req, res) => {
 
         //Error response
     } catch (error) {
-
-        //Debugging
-        console.error(error);
 
         res.status(500).json({
             error: 'Unable to retrieve orders'
