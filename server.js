@@ -195,6 +195,10 @@ app.get('/orders/M01023728', async (req, res) => {
 
         //Error response
     } catch (error) {
+
+        //Debugging
+        console.error(error);
+
         res.status(500).json({
             error: 'Unable to retrieve orders'
         });
