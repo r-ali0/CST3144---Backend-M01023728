@@ -182,6 +182,25 @@ app.get('/lessons/M01023728', async (req, res) => {
     }
 });
 
+//GET: retrieves submitted orders from database
+app.get('/orders/M01023728', async (req, res) => {
+
+    //Looks through database orders collection
+    try {
+        const orders = await db.collection('orders').find({})
+                       .toArray();
+
+        //retrieves all orders of successful               
+        res.json(orders);
+
+        //Error response
+    } catch (error) {
+        res.status(500).json({
+            error: 'Unable to retrieve orders'
+        });
+    }
+});
+
 //POST: orders that were made and posted inside database
 app.post ('/orders/M01023728', async (req, res) => {
 
