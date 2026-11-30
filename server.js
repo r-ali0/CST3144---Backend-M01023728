@@ -86,7 +86,7 @@ app.get('/enrolment/M01023728/:lessonid', async (req, res) => {
 
         //if enrolment is successful it returns the id and enrolment number
         //takes away the amount of spaces if people enrolled
-        const enrolment = 5 - lesson.spaces;
+        const enrolment = 10 - lesson.spaces;
         res.json({
             lessonId,
             enrolment
