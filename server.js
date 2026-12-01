@@ -1,18 +1,17 @@
-//Imports: express, cors, dotenv and mongodb
+//Imports: express, cors, dotenv, URL, path and mongodb
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import { MongoClient } from 'mongodb';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 //config file for connection string and debugging
 dotenv.config({ path: './config.env' });
 console.log('URI:', process.env.MONGODB_URI);
 console.log(process.env);
 
-//Static files middleware imports and definiton
-import path from 'path';
-import { fileURLToPath } from 'url';
-
+//Get current file path and directory names
 const __fileName = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__fileName);
 
@@ -34,7 +33,7 @@ app.use((req, res, next) => {
 });
 
 //Static files middleware
-app.use('/images', express.static(path.join(__dirname, '/Images')))
+app.use('/images', express.static(path.join(__dirname, 'images')));
 
 //mongodb server connection string
 const client = new MongoClient (process.env.MONGODB_URI);
@@ -168,8 +167,13 @@ app.get('/lessons/M01023728', async (req, res) => {
         .find({})
         .toArray();
 
+        const lessonImages = lessons.map(lesson => ({
+            ...lesson,
+            imageUrl:`https://m01023728-backend.onrender.com${lesson.image}`
+        }));
+
         //if successful responds with lessons
-        res.json(lessons);
+        res.json(lessonImages);
 
 
       //Error response
