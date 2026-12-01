@@ -169,7 +169,7 @@ app.get('/lessons/M01023728', async (req, res) => {
 
         const lessonImages = lessons.map(lesson => ({
             ...lesson,
-            imageUrl:`https://m01023728-backend.onrender.com${lesson.image}`
+            image:`https://m01023728-backend.onrender.com${lesson.image}`
         }));
 
         //if successful responds with lessons
