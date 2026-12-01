@@ -167,6 +167,7 @@ app.get('/lessons/M01023728', async (req, res) => {
         .find({})
         .toArray();
 
+        //Loading student Images from backend and adding it onto lesson.
         const lessonImages = lessons.map(lesson => ({
             ...lesson,
             image:`https://m01023728-backend.onrender.com/${lesson.image}`
